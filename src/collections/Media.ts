@@ -1,10 +1,9 @@
+import { defaultCollectionAccess } from '@/access/defaultCollectionAccess'
 import type { CollectionConfig } from 'payload'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  access: {
-    read: () => true,
-  },
+  access: defaultCollectionAccess,
   fields: [
     {
       name: 'alt',
