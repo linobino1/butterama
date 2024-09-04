@@ -10,16 +10,16 @@ overrides:
 
 dependencies:
   '@payloadcms/db-mongodb':
-    specifier: beta
+    specifier: 3.0.0-beta.98
     version: 3.0.0-beta.98(@aws-sdk/client-sso-oidc@3.645.0)(payload@3.0.0-beta.98)
   '@payloadcms/next':
-    specifier: beta
+    specifier: 3.0.0-beta.98
     version: 3.0.0-beta.98(graphql@16.9.0)(monaco-editor@0.51.0)(next@15.0.0-canary.104)(payload@3.0.0-beta.98)(react-dom@19.0.0-rc-06d0b89e-20240801)(react@19.0.0-rc-06d0b89e-20240801)(types-react@19.0.0-rc.0)(typescript@5.5.4)
   '@payloadcms/plugin-cloud':
-    specifier: beta
+    specifier: 3.0.0-beta.98
     version: 3.0.0-beta.98(@aws-sdk/client-sso-oidc@3.645.0)(payload@3.0.0-beta.98)
   '@payloadcms/richtext-lexical':
-    specifier: beta
+    specifier: 3.0.0-beta.98
     version: 3.0.0-beta.98(@faceless-ui/modal@3.0.0-beta.2)(@faceless-ui/scroll-info@2.0.0-beta.0)(@lexical/headless@0.17.0)(@lexical/link@0.17.0)(@lexical/list@0.17.0)(@lexical/mark@0.17.0)(@lexical/markdown@0.17.0)(@lexical/react@0.17.0)(@lexical/rich-text@0.17.0)(@lexical/selection@0.17.0)(@lexical/table@0.17.0)(@lexical/utils@0.17.0)(@payloadcms/next@3.0.0-beta.98)(lexical@0.17.0)(monaco-editor@0.51.0)(next@15.0.0-canary.104)(payload@3.0.0-beta.98)(react-dom@19.0.0-rc-06d0b89e-20240801)(react@19.0.0-rc-06d0b89e-20240801)(types-react@19.0.0-rc.0)(typescript@5.5.4)
   cross-env:
     specifier: ^7.0.3
@@ -31,7 +31,7 @@ dependencies:
     specifier: 15.0.0-canary.104
     version: 15.0.0-canary.104(react-dom@19.0.0-rc-06d0b89e-20240801)(react@19.0.0-rc-06d0b89e-20240801)
   payload:
-    specifier: beta
+    specifier: 3.0.0-beta.98
     version: 3.0.0-beta.98(graphql@16.9.0)(monaco-editor@0.51.0)(react-dom@19.0.0-rc-06d0b89e-20240801)(react@19.0.0-rc-06d0b89e-20240801)(typescript@5.5.4)
   react:
     specifier: 19.0.0-rc-06d0b89e-20240801
