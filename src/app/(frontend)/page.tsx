@@ -46,7 +46,7 @@ export default async function LandingPage() {
           </FX>
         ))}
         <Link href={`/releases`}>
-          <button className="bg-yellow my-8 text-black font-bold hover:bg-yellow-400 p-2 mt-12 mx-auto flex items-center justify-center rounded-xl px-8 py-2">
+          <button className="bg-yellow my-8 text-black font-bold hover:bg-red-500 hover:text-yellow p-2 mt-8 mx-auto flex items-center justify-center rounded-sm px-16 text-lg py-2">
             more
           </button>
         </Link>
