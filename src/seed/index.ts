@@ -8,6 +8,7 @@ import { landingPage } from './landingPage'
 import { engineers } from './engineers'
 import { releases } from './releases'
 import { globSync } from 'glob'
+import { site } from './site'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -104,6 +105,16 @@ export const seed = async ({
       media,
       featuredReleases,
       engineers: [daniel, laszlo, freddy],
+    }),
+    req,
+  })
+
+  payload.logger.info(`— Seeding site global...`)
+
+  await payload.updateGlobal({
+    slug: 'site',
+    data: site({
+      media,
     }),
     req,
   })

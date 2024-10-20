@@ -24,6 +24,7 @@ export interface Config {
   };
   globals: {
     landingPage: LandingPage;
+    site: Site;
   };
   locale: null;
   user: User & {
@@ -128,6 +129,7 @@ export interface Engineer {
 export interface Media {
   id: string;
   alt?: string | null;
+  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -220,6 +222,35 @@ export interface LandingPage {
     [k: string]: unknown;
   } | null;
   team?: (string | Engineer)[] | null;
+  sliders?:
+    | {
+        items?: (string | Media)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site".
+ */
+export interface Site {
+  id: string;
+  links?: {
+    instagram?: string | null;
+    tidal?: string | null;
+    facebook?: string | null;
+    tidalPlaylist?: string | null;
+    googleMaps?: string | null;
+    mailchimp?: string | null;
+    email?: string | null;
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }

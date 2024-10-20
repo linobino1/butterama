@@ -5,10 +5,17 @@ import { getPayloadHMR } from '@payloadcms/next/utilities'
 import Buzzwords from '@/components/Buzzwords'
 import Heading from '@/components/Heading'
 import Release from '@/components/Release'
-import type { Engineer as EngineerType, Release as ReleaseType } from '@/payload-types'
+import type {
+  Artwork,
+  Engineer as EngineerType,
+  Media,
+  Release as ReleaseType,
+} from '@/payload-types'
 import Link from 'next/link'
 import RichText from '@/components/RichText'
 import Engineer from '@/components/Engineer'
+import Slider from '@/components/Slider'
+import { siteTitle } from '@/util/config'
 
 const getData = async () => {
   const payload = await getPayloadHMR({ config })
@@ -26,7 +33,7 @@ export default async function LandingPage() {
       {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
       <Gutter className="pt-12">
         <Image src="/img/logo.svg" alt="logo" width={278} height={82} className="mx-auto" />
-        <h1 className="sr-only">Butterama Recording Center</h1>
+        <h1 className="sr-only">{siteTitle}</h1>
 
         <Buzzwords buzzwords={data.buzzwords} className="mt-12" />
 
@@ -52,6 +59,34 @@ export default async function LandingPage() {
             <Engineer key={index} engineer={engineer as EngineerType} className="mt-12" />
           ))}
         </section>
+
+        <Heading level={2} className="mt-24 text-center">
+          Studio
+        </Heading>
+        <div className="mt-12 space-y-4">
+          {data.sliders?.map(({ items }, index) => (
+            <Slider
+              key={index}
+              items={items as (Media | Artwork)[]}
+              innerClassName="h-50vh"
+              speed={index % 2 === 0 ? 1.2 : 1.0}
+              direction={index % 2 === 0 ? 'left' : 'right'}
+            />
+          ))}
+        </div>
+
+        <Heading level={2} className="mt-24 text-center">
+          Playlist
+        </Heading>
+        <div className="w-full mt-12">
+          <iframe
+            src="https://embed.tidal.com/playlists/8c4b00eb-99a6-4983-8687-4ffbfc212dfa?layout=gridify"
+            allow="encrypted-media"
+            allowFullScreen={false}
+          />
+        </div>
+
+        <div className="h-24" />
       </Gutter>
     </>
   )

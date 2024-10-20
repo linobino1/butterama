@@ -29,6 +29,10 @@ export const landingPage = ({
   ],
   featuredReleases: featuredReleases.map((release) => release.id),
   team: engineers.map((engineer) => engineer.id),
+  sliders: [
+    { items: [media.get('studio')?.id as string] },
+    { items: [media.get('studio')?.id as string] },
+  ],
   freeText: {
     root: {
       children: [

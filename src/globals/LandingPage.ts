@@ -40,5 +40,17 @@ export const LandingPage: GlobalConfig = {
       relationTo: 'engineers',
       hasMany: true,
     },
+    {
+      name: 'sliders',
+      type: 'array',
+      fields: [
+        {
+          name: 'items',
+          type: 'upload',
+          relationTo: 'media',
+          hasMany: true,
+        },
+      ],
+    },
   ],
 }

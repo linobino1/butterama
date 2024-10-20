@@ -1,6 +1,7 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { seoPlugin } from '@payloadcms/plugin-seo'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -13,6 +14,7 @@ import { LandingPage } from './globals/LandingPage'
 import { Artworks } from './collections/Artworks'
 import { handler } from './seed/handler'
 import { LinkFeature } from './lexical/LinkFeature'
+import { Site } from './globals/Site'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -37,7 +39,7 @@ export default buildConfig({
     },
   ],
   collections: [Releases, Engineers, Users, Media, Artworks],
-  globals: [LandingPage],
+  globals: [LandingPage, Site],
   editor: lexicalEditor({
     features({ defaultFeatures }) {
       return [...defaultFeatures, LinkFeature]
@@ -67,6 +69,10 @@ export default buildConfig({
         },
         region: process.env.S3_REGION,
       },
+    }),
+    seoPlugin({
+      globals: [Site.slug],
+      uploadsCollection: Media.slug,
     }),
   ],
 })
