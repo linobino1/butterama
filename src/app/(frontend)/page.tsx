@@ -32,13 +32,17 @@ export default async function LandingPage() {
   return (
     <>
       {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
-      <Gutter className="pt-12">
+      <Gutter className="pt-18">
         <Image src="/img/logo.svg" alt="logo" width={278} height={82} className="mx-auto" />
         <h1 className="sr-only">{siteTitle}</h1>
 
-        <Buzzwords buzzwords={data.buzzwords} className="mt-12" />
+        <Buzzwords buzzwords={data.buzzwords} className="mt-18" />
 
-        <Heading level={2} className="mt-12 text-center" colorScheme="yellowBackground">
+        <Heading
+          level={2}
+          className="mt-24 flex items-center min-h-24 justify-center px-8 py-2 text-center"
+          colorScheme="yellowBackground"
+        >
           Selected Works
         </Heading>
         {data.featuredReleases?.map((release, index) => (
