@@ -37,8 +37,8 @@ export default defineConfig({
     fontSize: {
       // xs: ['12px', '16px'],
       // sm: ['15px', '20px'],
-      base: ['12px', '16px'],
-      lg: ['16px', '16px'],
+      base: ['14px', '18px'],
+      lg: ['18px', '18px'],
       xl: ['24px', '26px'],
       '2xl': ['36px', '33px'],
       // xl: ['24px', '28px'],
