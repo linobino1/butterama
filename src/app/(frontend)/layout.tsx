@@ -8,14 +8,15 @@ import { siteTitle } from '@/util/config'
 import Link from 'next/link'
 import { Metadata } from 'next'
 import { Media } from '@/payload-types'
+import { cache } from 'react'
 
-const getData = async () => {
+const getData = cache(async () => {
   const payload = await getPayloadHMR({ config })
   return payload.findGlobal({
     slug: 'site',
     depth: 3,
   })
-}
+})
 
 export async function generateMetadata({}): Promise<Metadata> {
   const data = await getData()

@@ -1,7 +1,11 @@
+import { revalidateSite } from '@/util/revalidateSite'
 import { GlobalConfig } from 'payload'
 
 export const Site: GlobalConfig = {
   slug: 'site',
+  hooks: {
+    afterChange: [revalidateSite],
+  },
   fields: [
     {
       type: 'group',

@@ -16,14 +16,15 @@ import RichText from '@/components/RichText'
 import Engineer from '@/components/Engineer'
 import Slider from '@/components/Slider'
 import { siteTitle } from '@/util/config'
+import { cache } from 'react'
 
-const getData = async () => {
+const getData = cache(async () => {
   const payload = await getPayloadHMR({ config })
   return payload.findGlobal({
     slug: 'landingPage',
     depth: 3,
   })
-}
+})
 
 export default async function LandingPage() {
   const data = await getData()

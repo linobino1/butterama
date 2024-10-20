@@ -1,5 +1,6 @@
 import { defaultCollectionAccess } from '@/access/defaultCollectionAccess'
 import { slugField } from '@/fields/slug'
+import { revalidateSite } from '@/util/revalidateSite'
 import type { CollectionConfig } from 'payload'
 
 export const Releases: CollectionConfig = {
@@ -11,6 +12,9 @@ export const Releases: CollectionConfig = {
   defaultSort: '-year',
   // defaultSort Jahr, Title
   access: defaultCollectionAccess,
+  hooks: {
+    afterChange: [revalidateSite],
+  },
   fields: [
     {
       type: 'row',

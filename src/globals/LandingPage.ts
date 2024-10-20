@@ -1,8 +1,12 @@
+import { revalidateSite } from '@/util/revalidateSite'
 import { HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { GlobalConfig } from 'payload'
 
 export const LandingPage: GlobalConfig = {
   slug: 'landingPage',
+  hooks: {
+    afterChange: [revalidateSite],
+  },
   fields: [
     {
       name: 'buzzwords',
