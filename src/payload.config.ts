@@ -15,6 +15,8 @@ import { Artworks } from './collections/Artworks'
 import { handler } from './seed/handler'
 import { LinkFeature } from './lexical/LinkFeature'
 import { Site } from './globals/Site'
+import { Imprint } from './globals/Imprint'
+import { Privacy } from './globals/Privacy'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -39,7 +41,7 @@ export default buildConfig({
     },
   ],
   collections: [Releases, Engineers, Users, Media, Artworks],
-  globals: [LandingPage, Site],
+  globals: [LandingPage, Imprint, Privacy, Site],
   editor: lexicalEditor({
     features({ defaultFeatures }) {
       return [...defaultFeatures, LinkFeature]

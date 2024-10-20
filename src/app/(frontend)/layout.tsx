@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 import { Media } from '@/payload-types'
 import { cache } from 'react'
+import Gutter from '@/components/Gutter'
 
 const getData = cache(async () => {
   const payload = await getPayloadHMR({ config })
@@ -44,9 +45,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body>
-        {children}
+        <Gutter>
+          <Link href="/">
+            <Image
+              src="/img/logo.svg"
+              alt="logo"
+              width={278}
+              height={82}
+              className="mx-auto mt-18"
+            />
+          </Link>
+          <h1 className="sr-only">{siteTitle}</h1>
+          {children}
+        </Gutter>
 
-        <footer className="bg-red-500 text-black pt-12 text-center leading-relaxed pb-12 font-medium">
+        <footer className="mt-24 bg-red-500 text-black pt-12 text-center leading-relaxed pb-12 font-medium">
           <Image src="/img/logo.svg" alt="logo" width={278} height={82} className="mx-auto" />
 
           <Heading level={2} size="xl" className="text-yellow mt-12 mb-4">

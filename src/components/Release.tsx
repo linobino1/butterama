@@ -12,7 +12,9 @@ const Release: React.FC<Props> = ({ release, className, ...props }) => {
   const { artist, title, format, year, artwork, info } = release
   const fullTitle = `${artist} - ${title}`
 
-  const services = [
+  const facts = [
+    formatReleaseFormat(format),
+    year,
     info?.writtenBy && 'Writing',
     info?.performedBy && 'Perfoming',
     info?.recordedBy && 'Recording',
@@ -31,9 +33,7 @@ const Release: React.FC<Props> = ({ release, className, ...props }) => {
         {title}
         <br /> {artist}
       </Heading>
-      <div className="italic mt-2">
-        {formatReleaseFormat(format)}, {year}: {services}
-      </div>
+      <div className="italic mt-2 text-sm">{facts}</div>
     </Card>
   )
 }
