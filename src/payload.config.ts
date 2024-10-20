@@ -59,6 +59,9 @@ export default buildConfig({
         media: {
           prefix: 'media/',
         },
+        artworks: {
+          prefix: 'artworks/',
+        },
       },
       bucket: process.env.S3_BUCKET ?? '',
       config: {
