@@ -78,6 +78,7 @@ export interface Release {
  */
 export interface Artwork {
   id: string;
+  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
