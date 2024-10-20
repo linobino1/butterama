@@ -1,18 +1,26 @@
+import Gutter from '@/components/Gutter'
+import Image from 'next/image'
+import config from '@payload-config'
+import { getPayloadHMR } from '@payloadcms/next/utilities'
+import Buzzwords from '@/components/Buzzwords'
+
+const getData = async () => {
+  const payload = await getPayloadHMR({ config })
+  return payload.findGlobal({
+    slug: 'landingPage',
+  })
+}
+
 export default async function LandingPage() {
+  const data = await getData()
   return (
-    <div>
-      <h1>Butterama Recording Center</h1>
-      <p>Welcome to the home page</p>
-      <iframe
-        width="560"
-        height="315"
-        src="https://www.youtube.com/embed/videoseries?si=UGiMJXMFnDWqUCH3&amp;list=PLbfJw30hZRNTSqsv9Hm6gRi6pseeyooxb"
-        title="YouTube video player"
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-      ></iframe>
-    </div>
+    <>
+      <Gutter className="pt-12">
+        <Image src="/img/logo.svg" alt="logo" width={278} height={82} className="mx-auto" />
+        <h1 className="sr-only">Butterama Recording Center</h1>
+
+        <Buzzwords buzzwords={data.buzzwords} className="mt-12" />
+      </Gutter>
+    </>
   )
 }

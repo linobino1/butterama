@@ -11,15 +11,20 @@ export interface Config {
     users: UserAuthOperations;
   };
   collections: {
+    releases: Release;
+    engineers: Engineer;
     users: User;
     media: Media;
+    artworks: Artwork;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
   db: {
     defaultIDType: string;
   };
-  globals: {};
+  globals: {
+    landingPage: LandingPage;
+  };
   locale: null;
   user: User & {
     collection: 'users';
@@ -45,6 +50,75 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "releases".
+ */
+export interface Release {
+  id: string;
+  artist: string;
+  title: string;
+  format?: ('single' | 'lp' | 'ep' | 'video') | null;
+  year: number;
+  link?: string | null;
+  artwork: string | Media;
+  info?: {
+    writtenBy?: (string | Engineer)[] | null;
+    performedBy?: (string | Engineer)[] | null;
+    recordedBy?: (string | Engineer)[] | null;
+    mixedBy?: (string | Engineer)[] | null;
+    masteredBy?: (string | Engineer)[] | null;
+  };
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: string;
+  alt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "engineers".
+ */
+export interface Engineer {
+  id: string;
+  name: string;
+  image?: (string | null) | Media;
+  info?: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -62,11 +136,10 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "artworks".
  */
-export interface Media {
+export interface Artwork {
   id: string;
-  alt: string;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -112,6 +185,22 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "landingPage".
+ */
+export interface LandingPage {
+  id: string;
+  buzzwords?:
+    | {
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  featuredReleases?: (string | Release)[] | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

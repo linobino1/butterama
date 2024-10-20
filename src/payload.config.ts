@@ -8,6 +8,10 @@ import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Releases } from './collections/Releases'
+import { Engineers } from './collections/Engineers'
+import { LandingPage } from './globals/LandingPage'
+import { Artworks } from './collections/Artworks'
+import { handler } from './seed/handler'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -18,8 +22,21 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      beforeDashboard: ['@/components/BeforeDashboard'],
+    },
   },
-  collections: [Releases, Users, Media],
+  endpoints: [
+    // The seed endpoint is used to populate the database with some example data
+    // You should delete this endpoint before deploying your site to production
+    {
+      handler,
+      method: 'get',
+      path: '/seed',
+    },
+  ],
+  collections: [Releases, Engineers, Users, Media, Artworks],
+  globals: [LandingPage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
