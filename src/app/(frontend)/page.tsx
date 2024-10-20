@@ -17,6 +17,7 @@ import Engineer from '@/components/Engineer'
 import Slider from '@/components/Slider'
 import { siteTitle } from '@/util/config'
 import { cache } from 'react'
+import FX from '@/components/FX'
 
 const getData = cache(async () => {
   const payload = await getPayloadHMR({ config })
@@ -46,7 +47,9 @@ export default async function LandingPage() {
           Selected Works
         </Heading>
         {data.featuredReleases?.map((release, index) => (
-          <Release key={index} release={release as ReleaseType} className="mt-12" />
+          <FX key={index} type="appear" delay={0}>
+            <Release release={release as ReleaseType} className="mt-12" />
+          </FX>
         ))}
         <Link href={`/releases`}>
           <button className="bg-yellow my-8 text-black font-bold hover:bg-yellow-400 p-2 mt-12 mx-auto flex items-center justify-center rounded-xl px-8 py-2">
@@ -61,7 +64,9 @@ export default async function LandingPage() {
             Team
           </Heading>
           {data.team?.map((engineer, index) => (
-            <Engineer key={index} engineer={engineer as EngineerType} className="mt-12" />
+            <FX key={index} type="appear" delay={0}>
+              <Engineer engineer={engineer as EngineerType} className="mt-12" />
+            </FX>
           ))}
         </section>
 
