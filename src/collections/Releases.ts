@@ -54,7 +54,7 @@ export const Releases: CollectionConfig = {
     {
       name: 'artwork',
       type: 'upload',
-      relationTo: 'media',
+      relationTo: 'artworks',
       required: true,
     },
     {

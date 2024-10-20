@@ -65,6 +65,9 @@ dependencies:
     version: 2.5.4
 
 devDependencies:
+  '@iconify-json/teenyicons':
+    specifier: ^1.2.1
+    version: 1.2.1
   '@types/node':
     specifier: ^20.14.9
     version: 20.16.4
@@ -1666,6 +1669,12 @@ packages:
   /@humanwhocodes/object-schema@2.0.3:
     resolution: {integrity: sha512-93zYdMES/c1D69yZiKDBj0V24vqNzB/koF26KPaagAfd3P/4gUlh3Dys5ogAK+Exi9QyzlD8x/08Zt7wIKcDcA==}
     deprecated: Use @eslint/object-schema instead
+    dev: true
+
+  /@iconify-json/teenyicons@1.2.1:
+    resolution: {integrity: sha512-PaVv+zrQEO6I/9YfEwxkJfYSrCIWyOoSv/ZOVgETsr0MOqN9k7ecnHF/lPrgpyCLkwLzPX7MyFm3/gmziwjSiw==}
+    dependencies:
+      '@iconify/types': 2.0.0
     dev: true
 
   /@iconify/types@2.0.0:

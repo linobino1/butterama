@@ -1,3 +1,4 @@
+import { HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { GlobalConfig } from 'payload'
 
 export const LandingPage: GlobalConfig = {
@@ -17,6 +18,26 @@ export const LandingPage: GlobalConfig = {
       name: 'featuredReleases',
       type: 'relationship',
       relationTo: 'releases',
+      hasMany: true,
+    },
+    {
+      name: 'freeText',
+      type: 'richText',
+      editor: lexicalEditor({
+        features({ defaultFeatures }) {
+          return [
+            ...defaultFeatures,
+            HeadingFeature({
+              enabledHeadingSizes: ['h2', 'h3'],
+            }),
+          ]
+        },
+      }),
+    },
+    {
+      name: 'team',
+      type: 'relationship',
+      relationTo: 'engineers',
       hasMany: true,
     },
   ],

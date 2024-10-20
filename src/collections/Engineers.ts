@@ -15,13 +15,31 @@ export const Engineers: CollectionConfig = {
       required: true,
     },
     {
-      name: 'image',
+      name: 'portrait',
       type: 'upload',
       relationTo: 'media',
     },
     {
       name: 'info',
       type: 'richText',
+    },
+    {
+      name: 'contact',
+      type: 'group',
+      fields: [
+        {
+          name: 'email',
+          type: 'text',
+        },
+        {
+          name: 'linkedIn',
+          type: 'text',
+        },
+        {
+          name: 'instagram',
+          type: 'text',
+        },
+      ],
     },
     slugField('name'),
   ],

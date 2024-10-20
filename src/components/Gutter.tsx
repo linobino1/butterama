@@ -9,7 +9,7 @@ const Gutter: React.FC<Props> = ({ size = 'md', className, ...props }) => {
     <div
       {...props}
       className={cn(
-        'px-4',
+        'sm:px-4',
         {
           'max-w-768px mx-auto': size === 'md',
         },

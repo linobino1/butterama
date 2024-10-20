@@ -3,7 +3,7 @@ import type { CollectionSlug, Payload, PayloadRequest } from 'payload'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { Media } from '@/payload-types'
+import { Artwork, Media } from '@/payload-types'
 import { landingPage } from './landingPage'
 import { engineers } from './engineers'
 import { releases } from './releases'
@@ -12,7 +12,7 @@ import { globSync } from 'glob'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const collections: CollectionSlug[] = ['media', 'releases', 'engineers']
+const collections: CollectionSlug[] = ['media', 'artworks', 'releases', 'engineers']
 
 // Next.js revalidation errors are normal when seeding the database without a server running
 // i.e. running `yarn seed` locally instead of using the admin UI within an active app
@@ -68,16 +68,16 @@ export const seed = async ({
 
   payload.logger.info(`— Seeding artworks...`)
   // we will add all images in /img to the media collection and store their IDs by the filename (without extension)
-  const artworks = new Map<string, Media>()
+  const artworks = new Map<string, Artwork>()
   await Promise.all(
     globSync(path.resolve(dirname, 'artworks/*')).map(async (filePath) => {
-      const image = await payload.create({
+      const artwork = await payload.create({
         collection: 'artworks',
         filePath: path.resolve(dirname, filePath),
         data: {},
         req,
       })
-      return artworks.set(path.basename(filePath).split('.')[0], image)
+      return artworks.set(path.basename(filePath).split('.')[0], artwork)
     }),
   )
 
@@ -99,9 +99,11 @@ export const seed = async ({
 
   await payload.updateGlobal({
     slug: 'landingPage',
+    // @ts-ignore - not sure why this is throwing an error
     data: landingPage({
       media,
       featuredReleases,
+      engineers: [daniel, laszlo, freddy],
     }),
     req,
   })

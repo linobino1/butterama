@@ -1,16 +1,34 @@
-import { defineConfig, presetWebFonts, presetIcons, presetUno, presetWind } from 'unocss'
+import {
+  defineConfig,
+  presetWebFonts,
+  presetTypography,
+  presetIcons,
+  presetUno,
+  presetWind,
+} from 'unocss'
 
 export default defineConfig({
   presets: [
     presetUno(),
     presetWind(),
     presetIcons(),
+    presetTypography({
+      cssExtend: {
+        p: {
+          'line-height': 1.3,
+        },
+        h2: {},
+        h3: {
+          'margin-block': '1em',
+        },
+      },
+    }),
     presetWebFonts({
       provider: 'google',
       fonts: {
         sans: {
           name: 'Libre Franklin',
-          weights: [400, 700, 800, 900],
+          weights: [400, 800],
         },
       },
     }),
@@ -22,7 +40,7 @@ export default defineConfig({
       base: ['12px', '16px'],
       lg: ['16px', '16px'],
       xl: ['24px', '26px'],
-      '2xl': ['36px', '40px'],
+      '2xl': ['36px', '33px'],
       // xl: ['24px', '28px'],
       // '3xl': ['30px', '34px'],
       // '5xl': '48px',

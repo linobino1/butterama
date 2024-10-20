@@ -12,6 +12,7 @@ import { Engineers } from './collections/Engineers'
 import { LandingPage } from './globals/LandingPage'
 import { Artworks } from './collections/Artworks'
 import { handler } from './seed/handler'
+import { LinkFeature } from './lexical/LinkFeature'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -37,7 +38,11 @@ export default buildConfig({
   ],
   collections: [Releases, Engineers, Users, Media, Artworks],
   globals: [LandingPage],
-  editor: lexicalEditor(),
+  editor: lexicalEditor({
+    features({ defaultFeatures }) {
+      return [...defaultFeatures, LinkFeature]
+    },
+  }),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

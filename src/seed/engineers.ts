@@ -40,17 +40,30 @@ export const engineers = ({
 }): RequiredDataFromCollection<Engineer>[] => [
   {
     name: 'Daniel Nentwig',
-    image: media.get('daniel')?.id,
+    portrait: media.get('daniel')?.id,
     info,
+    contact: {
+      email: 'daniel@butterama.com',
+      linkedIn: 'https://www.linkedin.com/in/daniel-nentwig-1b1b3b1/',
+      instagram: 'https://www.instagram.com/danielnentwig/',
+    },
   },
   {
     name: 'Laszlo Hegner',
-    image: media.get('laszlo')?.id,
+    portrait: media.get('laszlo')?.id,
     info,
+    contact: {
+      email: 'laszlo@butterama.com',
+      instagram: 'https://www.instagram.com/danielnentwig/',
+    },
   },
   {
     name: 'Federico Corrazzini',
-    image: media.get('freddy')?.id,
+    portrait: media.get('freddy')?.id,
     info,
+    contact: {
+      email: 'freddy@butterama.com',
+      linkedIn: 'https://www.linkedin.com/in/daniel-nentwig-1b1b3b1/',
+    },
   },
 ]

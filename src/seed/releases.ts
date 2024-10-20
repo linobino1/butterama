@@ -1,4 +1,4 @@
-import { Engineer, Media, Release } from '@/payload-types'
+import { Artwork, Engineer, Release } from '@/payload-types'
 import { RequiredDataFromCollection } from 'payload'
 
 export const releases = ({
@@ -7,7 +7,7 @@ export const releases = ({
   laszlo,
   freddy,
 }: {
-  artworks: Map<string, Media>
+  artworks: Map<string, Artwork>
   daniel: Engineer
   laszlo: Engineer
   freddy: Engineer

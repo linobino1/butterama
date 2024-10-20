@@ -14,7 +14,7 @@ const Buzzwords: React.FC<Props> = ({ buzzwords, className, ...props }) => {
       {buzzwords?.map(({ text }, index) => (
         <div
           key={index}
-          className={cn('border-b-2 border-yellow py-2 font-black', {
+          className={cn('border-b-2 border-yellow py-2 font-extrabold', {
             'border-t-2': index === 0,
           })}
         >
