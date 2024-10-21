@@ -19,25 +19,25 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "3.0.0-beta.98",
-    "@payloadcms/email-nodemailer": "3.0.0-beta.98",
-    "@payloadcms/next": "3.0.0-beta.98",
-    "@payloadcms/plugin-cloud": "3.0.0-beta.98",
-    "@payloadcms/plugin-seo": "3.0.0-beta.98",
-    "@payloadcms/richtext-lexical": "3.0.0-beta.98",
-    "@payloadcms/storage-s3": "3.0.0-beta.98",
-    "@payloadcms/ui": "3.0.0-beta.98",
+    "@payloadcms/db-mongodb": "3.0.0-beta.116",
+    "@payloadcms/email-nodemailer": "3.0.0-beta.116",
+    "@payloadcms/next": "3.0.0-beta.116",
+    "@payloadcms/plugin-cloud": "3.0.0-beta.116",
+    "@payloadcms/plugin-seo": "3.0.0-beta.116",
+    "@payloadcms/richtext-lexical": "3.0.0-beta.116",
+    "@payloadcms/storage-s3": "3.0.0-beta.116",
+    "@payloadcms/ui": "3.0.0-beta.116",
     "clsx": "^2.1.1",
     "cross-env": "^7.0.3",
     "framer-motion": "^11.11.9",
     "framer-motion-ticker": "^1.0.19",
     "graphql": "^16.8.1",
-    "next": "15.0.0-canary.160",
+    "next": "15.0.0-canary.173",
     "nodemailer": "^6.9.15",
     "nodemailer-zeptomail-transport": "^1.0.13",
-    "payload": "3.0.0-beta.98",
-    "react": "19.0.0-rc-5dcb0097-20240918",
-    "react-dom": "19.0.0-rc-5dcb0097-20240918",
+    "payload": "3.0.0-beta.116",
+    "react": "19.0.0-rc-3edc000d-20240926",
+    "react-dom": "19.0.0-rc-3edc000d-20240926",
     "sharp": "0.32.6",
     "slugify": "^1.6.6",
     "tailwind-merge": "^2.5.4"
@@ -50,7 +50,7 @@
     "@types/react-dom": "npm:types-react-dom@19.0.0-rc.1",
     "@unocss/cli": "^0.63.4",
     "eslint": "^8",
-    "eslint-config-next": "15.0.0-canary.104",
+    "eslint-config-next": "15.0.0-canary.173",
     "glob": "^11.0.0",
     "npm-run-all": "^4.1.5",
     "tsx": "^4.19.1",
@@ -62,12 +62,12 @@
   },
   "pnpm": {
     "overrides": {
-      "@types/react": "npm:types-react@19.0.0-rc.0",
-      "@types/react-dom": "npm:types-react-dom@19.0.0-rc.0"
+      "@types/react": "npm:types-react@19.0.0-rc.1",
+      "@types/react-dom": "npm:types-react-dom@19.0.0-rc.1"
     }
   },
   "overrides": {
-    "@types/react": "npm:types-react@19.0.0-rc.0",
-    "@types/react-dom": "npm:types-react-dom@19.0.0-rc.0"
+    "@types/react": "npm:types-react@19.0.0-rc.1",
+    "@types/react-dom": "npm:types-react-dom@19.0.0-rc.1"
   }
 }
