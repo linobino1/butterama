@@ -20,8 +20,9 @@ export const Heading: React.FC<Props> = ({
       {...props}
       className={cn(
         'hyphens-auto text-balance uppercase py-0.1em',
+        'font-headings',
         {
-          'text-lg': size === 'lg',
+          'text-lg font-sans': size === 'lg',
           'text-xl': size === 'xl',
           'text-2xl': size === '2xl',
           'font-extrabold': size !== 'base',

@@ -8,6 +8,20 @@ import {
 } from 'unocss'
 
 export default defineConfig({
+  preflights: [
+    {
+      getCSS() {
+        return `
+        @font-face {
+          font-family: 'Unison';
+          font-style: normal;
+          font-weight: 700;
+          src: url('/fonts/TypeJuice_UnisonProBoldRound.otf') format('opentype');
+        }
+      `
+      },
+    },
+  ],
   presets: [
     presetUno(),
     presetWind(),
@@ -17,7 +31,9 @@ export default defineConfig({
         p: {
           'line-height': 1.3,
         },
-        h2: {},
+        h2: {
+          'margin-block': '1em',
+        },
         h3: {
           'margin-block': '1em',
         },
@@ -27,13 +43,33 @@ export default defineConfig({
       provider: 'google',
       fonts: {
         sans: {
+          // name: 'Work Sans',
+          // name: 'Open Sans',
+          // name: 'DM Sans',
+          // name: 'Libre Franklin',
+          // name: 'Inter',
+          // name: 'Roboto',
+          // name: 'Noto Sans', // ***
+          // name: 'Nunito', // gut für fließtext
+          name: 'Poppins',
+          weights: [400, 500, 700, 800],
+        },
+        sans2: {
           name: 'Libre Franklin',
+          weights: [400, 500, 700, 800],
+        },
+        sans3: {
+          name: 'Inter',
           weights: [400, 500, 700, 800],
         },
       },
     }),
   ],
   theme: {
+    fontFamily: {
+      headings: 'Unison, sans-serif',
+      sans: 'Unison, sans-serif',
+    },
     fontSize: {
       // xs: ['12px', '16px'],
       // sm: ['15px', '20px'],

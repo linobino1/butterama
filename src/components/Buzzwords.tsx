@@ -12,7 +12,10 @@ const repeat = 10
 
 const Buzzwords: React.FC<Props> = ({ buzzwords, className, ...props }) => {
   return (
-    <div {...props} className={cn('text-red-500 font-bold uppercase text-xl', className)}>
+    <div
+      {...props}
+      className={cn('text-red-500 font-bold uppercase text-xl font-headings', className)}
+    >
       {buzzwords?.map(({ text }, index) => (
         <div
           key={index}
@@ -20,7 +23,7 @@ const Buzzwords: React.FC<Props> = ({ buzzwords, className, ...props }) => {
             'border-t-1': index === 0,
           })}
         >
-          <Ticker duration={(text?.length ?? 0) * 0.2 * repeat} isPlaying>
+          <Ticker duration={(text?.length ?? 0) * 0.3 * repeat} isPlaying>
             {[...Array(repeat)].map((i) => (
               <span key={`${index}-${i}`} className="mr-8">
                 {text}

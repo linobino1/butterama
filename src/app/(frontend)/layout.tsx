@@ -66,23 +66,27 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             Email
           </Heading>
           <a href={`mailto:${links?.email}`} target="_blank" className="italic">
-            {links?.email}
+            <div className="inline-flex mx-auto items-center">
+              {links?.email} <div className="i-teenyicons:arrow-right-small-solid" />
+            </div>
           </a>
 
           <Heading level={2} size="xl" className="text-yellow mt-12 mb-4">
             Newsletter
           </Heading>
           <a href={links?.mailchimp ?? ''} target="_blank" className="italic">
-            subscribe here
+            <div className="inline-flex mx-auto items-center">
+              subscribe here <div className="i-teenyicons:arrow-right-small-solid" />
+            </div>
           </a>
 
           <Heading level={2} size="xl" className="text-yellow mt-12 mb-4">
             Address
           </Heading>
-          <address>
+          <address className="not-italic">
             {siteTitle}
             <br />
-            <a href={links?.googleMaps ?? ''} target="_blank" className="italic">
+            <a href={links?.googleMaps ?? ''} target="_blank" className="">
               Ziegrastraße 11-13
               <br />
               12057 Berlin
