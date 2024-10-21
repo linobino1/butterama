@@ -5,6 +5,9 @@ import { seoPlugin } from '@payloadcms/plugin-seo'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import { ZeptomailTransport } from 'nodemailer-zeptomail-transport'
+import { createTransport } from 'nodemailer'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -17,11 +20,26 @@ import { LinkFeature } from './lexical/LinkFeature'
 import { Site } from './globals/Site'
 import { Imprint } from './globals/Imprint'
 import { Privacy } from './globals/Privacy'
+import { siteTitle } from './util/config'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+  // The email adapter is used to send contact form submissions (admins / clients) and password reset emails (admins)
+  ...(process.env.ZEPTOMAIL_API_KEY
+    ? {
+        email: nodemailerAdapter({
+          transport: createTransport(
+            new ZeptomailTransport({
+              apiKey: process.env.ZEPTOMAIL_API_KEY!,
+            }),
+          ),
+          defaultFromAddress: 'no-reply@itocean.io',
+          defaultFromName: siteTitle,
+        }),
+      }
+    : {}),
   admin: {
     user: Users.slug,
     importMap: {
