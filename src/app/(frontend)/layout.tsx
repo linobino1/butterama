@@ -10,6 +10,7 @@ import { Metadata } from 'next'
 import { Media } from '@/payload-types'
 import { cache } from 'react'
 import Gutter from '@/components/Gutter'
+import { serverUrl } from '@/util/serverUrl'
 
 const getData = cache(async () => {
   const payload = await getPayloadHMR({ config })
@@ -23,6 +24,7 @@ export async function generateMetadata({}): Promise<Metadata> {
   const data = await getData()
   if (!data.meta) return {}
   return {
+    metadataBase: new URL(serverUrl),
     title: data.meta.title,
     description: data.meta.description,
     openGraph: {
@@ -31,7 +33,12 @@ export async function generateMetadata({}): Promise<Metadata> {
       type: 'website',
       locale: 'en',
       siteName: siteTitle,
-      images: [{ url: (data.meta.image as Media).url ?? '' }],
+      // there is a bug in Next.js that prevents og images to use the metadataBase
+      // https://github.com/vercel/next.js/issues/66957
+      // images: [{ url: (data.meta.image as Media).url ?? '' }],
+      images: data.meta.image
+        ? [{ url: `${serverUrl}${(data.meta.image as Media).url as string}` }]
+        : [],
     },
   }
 }
