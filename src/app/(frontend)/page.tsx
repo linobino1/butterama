@@ -84,11 +84,11 @@ export default async function LandingPage() {
         </Heading>
         <div className="w-full mt-12">
           <iframe
-            src="https://embed.tidal.com/playlists/8c4b00eb-99a6-4983-8687-4ffbfc212dfa?layout=gridify"
-            allow="encrypted-media"
+            src="https://embed.tidal.com/playlists/8c4b00eb-99a6-4983-8687-4ffbfc212dfa"
             allowFullScreen={false}
+            allow="encrypted-media"
             className="w-full h-96"
-          />
+          ></iframe>
         </div>
 
         <div className="h-24" />
