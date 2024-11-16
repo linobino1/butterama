@@ -31,7 +31,7 @@ const Slider: React.FC<Props> = ({
           <div key={index} className={innerClassName}>
             <Image
               image={item}
-              className="h-full w-auto mr-4 max-w-unset"
+              className="h-full w-auto mr-0 border-l-[0.5px] border-yellow-500/40 max-w-unset"
               alt={`slider item ${index}`}
             />
           </div>

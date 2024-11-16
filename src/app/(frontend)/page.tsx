@@ -19,77 +19,111 @@ import FX from '@/components/FX'
 
 const getData = cache(async () => {
   const payload = await getPayloadHMR({ config })
-  return payload.findGlobal({
-    slug: 'landingPage',
-    depth: 3,
-  })
+  const [page, site] = await Promise.all([
+    payload.findGlobal({
+      slug: 'landingPage',
+      depth: 3,
+    }),
+    payload.findGlobal({
+      slug: 'site',
+      depth: 3,
+    }),
+  ])
+  return {
+    page,
+    site,
+  }
 })
 
 export default async function LandingPage() {
-  const data = await getData()
+  const { page, site } = await getData()
 
   return (
     <>
       <Gutter>
-        <Buzzwords buzzwords={data.buzzwords} className="mt-18" />
+        <Buzzwords buzzwords={page.buzzwords} className="mt-18" />
 
-        <Heading
-          level={2}
-          className="mt-24 flex items-center min-h-24 justify-center px-8 py-2 text-center"
-          colorScheme="yellowBackground"
-        >
-          Selected Works
-        </Heading>
-        {data.featuredReleases?.map((release, index) => (
-          <FX key={index} type="appear" delay={0}>
-            <Release release={release as ReleaseType} className="mt-12" />
-          </FX>
-        ))}
-        <Link href={`/releases`}>
-          <button className="bg-yellow my-8 text-black font-bold hover:bg-red-500 hover:text-yellow p-2 mt-8 mx-auto flex items-center justify-center rounded-sm px-16 text-lg py-2">
-            more
-          </button>
-        </Link>
+        <div className="border-1 border-yellow-500/40 rounded-lg mx-1 mt-16 pt-8">
+          <Heading
+            level={2}
+            className="flex items-center min-h-24 justify-center px-8 py-2 text-center"
+            colorScheme="none"
+          >
+            Selected Works
+          </Heading>
+          {page.featuredReleases?.map((release, index) => (
+            <FX key={index} type="appear" delay={0}>
+              <Release release={release as ReleaseType} className="mt-12" />
+            </FX>
+          ))}
+          <Link href={`/releases`}>
+            <button className="bg-yellow-500 my-8 text-black font-bold hover:bg-red-500 hover:text-yellow-500 p-2 mt-8 mx-auto flex items-center justify-center rounded-sm px-16 text-lg py-2">
+              more
+            </button>
+          </Link>
+        </div>
 
-        <RichText json={data.freeText} className="mt-24 px-4 mx-auto" />
+        <section className="bg-red-500 mx-1 rounded-lg text-yellow-500 py-2 mt-24 ">
+          <Heading size={'xl'} level={3} className="my-[1em] text-center">
+            We provide a creative and inspiring environment / wohnzimmer and are dedicated and
+            passionate about supporting your vision.
+          </Heading>
+        </section>
 
-        <section className="bg-yellow-500 text-black py-2 mt-24">
-          <Heading level={2} className="mt-12 text-center">
+        <RichText
+          json={page.freeText}
+          className="mt-24 px-3 mx-auto border-1 rounded-lg border-yellow-500/40 mx-1"
+        />
+
+        <section className="bg-yellow-500 mx-1 rounded-lg text-black py-2 mt-24">
+          <Heading level={2} className="my-[1em] text-center">
             Team
           </Heading>
-          {data.team?.map((engineer, index) => (
+          {page.team?.map((engineer, index) => (
             <FX key={index} type="appear" delay={0}>
               <Engineer engineer={engineer as EngineerType} className="mt-12" />
             </FX>
           ))}
         </section>
 
-        <Heading level={2} className="mt-24 text-center">
-          Studio
-        </Heading>
-        <div className="mt-12 space-y-4">
-          {data.sliders?.map(({ items }, index) => (
+        <div className="mt-24 space-y-3 mx-1 overflow-hidden">
+          {page.sliders?.map(({ items }, index) => (
             <Slider
               key={index}
               items={items as (Media | Artwork)[]}
               innerClassName="h-50vh"
               speed={index % 2 === 0 ? 1.2 : 1.0}
               direction={index % 2 === 0 ? 'left' : 'right'}
+              className="border-1 border-yellow-500/40 rounded-lg overflow-hidden"
             />
           ))}
         </div>
 
-        <Heading level={2} className="mt-24 text-center">
-          Playlist
-        </Heading>
-        <div className="w-full mt-12">
-          <iframe
-            src="https://embed.tidal.com/playlists/8c4b00eb-99a6-4983-8687-4ffbfc212dfa"
-            allowFullScreen={false}
-            allow="encrypted-media"
-            className="w-full h-96"
-          ></iframe>
-        </div>
+        <RichText
+          json={page.freeText2}
+          className="mt-24 px-3 mx-auto border-1 rounded-lg border-yellow-500/40 mx-1"
+        />
+
+        {site.links?.tidal && (
+          <div className="mx-1 border-1 mt-24 px-3 rounded-lg bg-[#101012] border-yellow-500/40">
+            <Heading level={2} className="my-[1em] text-center">
+              Playlist
+            </Heading>
+            <style>
+              {`
+              iframe .media-item-list {
+                background-color: #000 !important;
+              }
+            `}
+            </style>
+            <iframe
+              src={site.links.tidal}
+              allowFullScreen={false}
+              allow="encrypted-media"
+              className="w-full h-96"
+            ></iframe>
+          </div>
+        )}
 
         <div className="h-24" />
       </Gutter>

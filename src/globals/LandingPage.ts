@@ -56,5 +56,19 @@ export const LandingPage: GlobalConfig = {
         },
       ],
     },
+    {
+      name: 'freeText2',
+      type: 'richText',
+      editor: lexicalEditor({
+        features({ defaultFeatures }) {
+          return [
+            ...defaultFeatures,
+            HeadingFeature({
+              enabledHeadingSizes: ['h2', 'h3'],
+            }),
+          ]
+        },
+      }),
+    },
   ],
 }

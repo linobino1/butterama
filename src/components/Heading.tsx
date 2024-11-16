@@ -19,14 +19,14 @@ export const Heading: React.FC<Props> = ({
     <Tag
       {...props}
       className={cn(
-        'hyphens-auto text-balance uppercase py-0.1em',
+        'hyphens-auto text-balance uppercase py-0.1em text-balance break-words',
         'font-headings',
         {
           'text-lg font-sans': size === 'lg',
           'text-xl': size === 'xl',
           'text-2xl': size === '2xl',
           'font-extrabold': size !== 'base',
-          'bg-yellow text-black': colorScheme === 'yellowBackground',
+          'bg-yellow-500 text-black': colorScheme === 'yellowBackground',
           'bg-black text-red-500': colorScheme === 'red',
         },
         className,

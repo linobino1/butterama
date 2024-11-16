@@ -14,7 +14,7 @@ const Image: React.FC<Props> = ({ image, className, ...props }) => {
       src={image.url as string}
       width={image.width ?? 0}
       height={image.height ?? 0}
-      className={cn('bg-yellow', className)}
+      className={cn('bg-yellow-500', className)}
     />
   )
 }

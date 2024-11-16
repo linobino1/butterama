@@ -11,8 +11,9 @@ import { Media } from '@/payload-types'
 import { cache } from 'react'
 import Gutter from '@/components/Gutter'
 import { serverUrl } from '@/util/serverUrl'
+import { Social } from '@/components/Social'
 
-const getData = cache(async () => {
+export const getData = cache(async () => {
   const payload = await getPayloadHMR({ config })
   return payload.findGlobal({
     slug: 'site',
@@ -46,30 +47,32 @@ export async function generateMetadata({}): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { links } = await getData()
   return (
-    <html lang="en" className="bg-black text-yellow text-base font-sans">
+    <html lang="en" className="bg-black text-yellow-500 text-base font-sans">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body>
+        <Social className="text-yellow-500" />
         <Gutter>
-          <Link href="/">
-            <Image
-              src="/img/logo.svg"
-              alt="logo"
-              width={278}
-              height={82}
-              className="mx-auto mt-18"
-            />
-          </Link>
+          <div className="border-0 flex justify-center mt-0 border-yellow-500/40 mx-1 rounded-lg p-2">
+            <Link href="/">
+              <Image
+                src="/img/logo.png"
+                alt="logo"
+                width={278}
+                height={82}
+                className="w-[70%] mx-auto my-3"
+              />
+            </Link>
+          </div>
           <h1 className="sr-only">{siteTitle}</h1>
           {children}
         </Gutter>
 
-        <footer className="mt-24 bg-red-500 text-black pt-12 text-center leading-relaxed pb-12 font-medium">
-          <Image src="/img/logo.svg" alt="logo" width={278} height={82} className="mx-auto" />
-
-          <Heading level={2} size="xl" className="text-yellow mt-12 mb-4">
+        <Image src="/img/logo.svg" alt="logo" width={278} height={82} className="mx-auto mt-12" />
+        <footer className="mt-6 rounded-lg mx-1 mb-1 bg-red-500 text-black pt-16 text-center leading-relaxed pb-12 font-medium">
+          <Heading level={2} size="xl" className="text-yellow-500 mb-4">
             Email
           </Heading>
           <a href={`mailto:${links?.email}`} target="_blank" className="italic">
@@ -78,7 +81,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
           </a>
 
-          <Heading level={2} size="xl" className="text-yellow mt-12 mb-4">
+          <Heading level={2} size="xl" className="text-yellow-500 mt-12 mb-4">
             Newsletter
           </Heading>
           <a href={links?.mailchimp ?? ''} target="_blank" className="italic">
@@ -87,7 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
           </a>
 
-          <Heading level={2} size="xl" className="text-yellow mt-12 mb-4">
+          <Heading level={2} size="xl" className="text-yellow-500 mt-12 mb-4">
             Address
           </Heading>
           <address className="not-italic">
@@ -100,56 +103,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </a>
           </address>
 
-          <Heading level={2} size="xl" className="text-yellow mt-12 mb-4">
+          <Heading level={2} size="xl" className="text-yellow-500 mt-12 mb-4">
             Social Media
           </Heading>
-          <nav className="flex justify-center gap-8 items-center text-xl">
-            {links?.instagram && (
-              <a
-                href={links.instagram}
-                aria-label={`link to our instagram profile`}
-                className="flex items-center p-2"
-              >
-                <Image
-                  src="/img/instagram_red.svg"
-                  alt="instagram logo"
-                  width={24}
-                  height={24}
-                  className="h-1em w-auto"
-                />
-              </a>
-            )}
-            {links?.tidal && (
-              <a
-                href={links.tidal}
-                aria-label={`link to our tidal profile`}
-                className="flex items-center p-2"
-              >
-                <Image
-                  src="/img/tidal.svg"
-                  alt="tidal logo"
-                  width={24}
-                  height={24}
-                  className="h-1em w-auto"
-                />
-              </a>
-            )}
-            {links?.facebook && (
-              <a
-                href={links.facebook}
-                aria-label={`link to our facebook profile`}
-                className="flex items-center p-2"
-              >
-                <Image
-                  src="/img/facebook.svg"
-                  alt="facebook logo"
-                  width={24}
-                  height={24}
-                  className="h-1em w-auto"
-                />
-              </a>
-            )}
-          </nav>
+
+          <Social />
 
           <nav className="flex flex-col gap-1 mt-12">
             <Link href="/imprint">imprint</Link>

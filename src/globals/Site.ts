@@ -20,6 +20,10 @@ export const Site: GlobalConfig = {
           type: 'text',
         },
         {
+          name: 'youtube',
+          type: 'text',
+        },
+        {
           name: 'facebook',
           type: 'text',
         },

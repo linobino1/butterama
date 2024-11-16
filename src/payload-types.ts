@@ -265,6 +265,21 @@ export interface LandingPage {
         id?: string | null;
       }[]
     | null;
+  freeText2?: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -325,6 +340,7 @@ export interface Site {
   links?: {
     instagram?: string | null;
     tidal?: string | null;
+    youtube?: string | null;
     facebook?: string | null;
     tidalPlaylist?: string | null;
     googleMaps?: string | null;

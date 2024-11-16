@@ -4,6 +4,8 @@ import Image from './Image'
 import Card from './Card'
 import RichText from './RichText'
 import NextImage from 'next/image'
+import { InstagramSVG } from './svg/InstagramSVG'
+import { LinkedInSVG } from './svg/LinkedInSVG'
 
 type Props = React.HtmlHTMLAttributes<HTMLDivElement> & {
   engineer: EngineerType
@@ -23,7 +25,7 @@ const Engineer: React.FC<Props> = ({ engineer, className, ...props }) => {
       <div className="flex items-center w-full text-lg gap-6 mt-3">
         {contact?.email && (
           <a
-            className="i-teenyicons:envelope-solid flex"
+            className="i-teenyicons:envelope-solid flex text-sm"
             href={`mailto:${contact.email}`}
             aria-label={`send an email to ${contact.email}`}
           />
@@ -34,13 +36,7 @@ const Engineer: React.FC<Props> = ({ engineer, className, ...props }) => {
             aria-label={`visit ${name}'s LinkedIn profile`}
             className="flex items-center"
           >
-            <NextImage
-              src="/img/linkedin.svg"
-              alt="LinkedIn logo"
-              width={24}
-              height={24}
-              className="h-1em w-auto"
-            />
+            <LinkedInSVG />
           </a>
         )}
         {contact?.instagram && (
@@ -49,13 +45,7 @@ const Engineer: React.FC<Props> = ({ engineer, className, ...props }) => {
             aria-label={`visit ${name}'s LinkedIn profile`}
             className="flex items-center"
           >
-            <NextImage
-              src="/img/instagram.svg"
-              alt="LinkedIn logo"
-              width={24}
-              height={24}
-              className="h-1em w-auto"
-            />
+            <InstagramSVG />
           </a>
         )}
       </div>
