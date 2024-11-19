@@ -1,6 +1,4 @@
 import Gutter from '@/components/Gutter'
-import config from '@payload-config'
-import { getPayloadHMR } from '@payloadcms/next/utilities'
 import Buzzwords from '@/components/Buzzwords'
 import Heading from '@/components/Heading'
 import Release from '@/components/Release'
@@ -14,26 +12,8 @@ import Link from 'next/link'
 import RichText from '@/components/RichText'
 import Engineer from '@/components/Engineer'
 import Slider from '@/components/Slider'
-import { cache } from 'react'
 import FX from '@/components/FX'
-
-const getData = cache(async () => {
-  const payload = await getPayloadHMR({ config })
-  const [page, site] = await Promise.all([
-    payload.findGlobal({
-      slug: 'landingPage',
-      depth: 3,
-    }),
-    payload.findGlobal({
-      slug: 'site',
-      depth: 3,
-    }),
-  ])
-  return {
-    page,
-    site,
-  }
-})
+import { getData } from '@/util/getData'
 
 export default async function LandingPage() {
   const { page, site } = await getData()
@@ -41,12 +21,12 @@ export default async function LandingPage() {
   return (
     <>
       <Gutter>
-        <Buzzwords buzzwords={page.buzzwords} className="mt-18" />
+        <Buzzwords buzzwords={page.buzzwords} className="mt-8" />
 
         <div className="border-1 border-yellow-500/40 rounded-lg mx-1 mt-16 pt-8">
           <Heading
             level={2}
-            className="flex items-center min-h-24 justify-center px-8 py-2 text-center"
+            className="flex items-center min-h-12 justify-center px-8 py-0 text-center"
             colorScheme="none"
           >
             Selected Works
@@ -121,7 +101,7 @@ export default async function LandingPage() {
               allowFullScreen={false}
               allow="encrypted-media"
               className="w-full h-96"
-            ></iframe>
+            />
           </div>
         )}
 

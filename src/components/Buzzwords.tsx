@@ -30,7 +30,7 @@ const Buzzwords: React.FC<Props> = ({ buzzwords, className, ...props }) => {
             'border-none',
           )}
         >
-          <Ticker duration={((text?.length ?? 0) ^ 2) * 0.3 * repeat} isPlaying={false}>
+          <Ticker duration={((text?.length ?? 0) ^ 2) * 0.3 * repeat} isPlaying={true}>
             {[...Array(repeat)].map((i) => (
               <span key={`${index}-${i}`} className="mr-8">
                 {text}

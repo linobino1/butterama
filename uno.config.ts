@@ -77,7 +77,7 @@ export default defineConfig({
       base: ['16px', 1.33],
       lg: ['18px', 1],
       xl: ['24px', 1.1],
-      '2xl': ['38px', 0.8],
+      '2xl': ['28px', 0.8],
       // xl: ['24px', '28px'],
       // '3xl': ['30px', '34px'],
       // '5xl': '48px',

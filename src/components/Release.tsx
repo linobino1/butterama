@@ -29,11 +29,11 @@ const Release: React.FC<Props> = ({ release, className, ...props }) => {
       {artwork && (
         <Image image={artwork as Artwork} alt={`${fullTitle} cover artwork`} className="w-full" />
       )}
-      <Heading level={3} size="lg" className="mt-4">
+      <Heading level={3} size="lg" className="mt-2">
         {title}
         <br /> {artist}
       </Heading>
-      <div className="italic mt-2 text-sm">{facts}</div>
+      <div className="italic mt-1 text-sm">{facts}</div>
     </Card>
   )
 }
