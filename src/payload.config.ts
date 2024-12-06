@@ -15,7 +15,8 @@ import { Releases } from './collections/Releases'
 import { Engineers } from './collections/Engineers'
 import { LandingPage } from './globals/LandingPage'
 import { Artworks } from './collections/Artworks'
-import { handler } from './seed/handler'
+// commented out to prevent accidental seeding
+// import { handler } from './seed/handler'
 import { LinkFeature } from './lexical/LinkFeature'
 import { Site } from './globals/Site'
 import { Imprint } from './globals/Imprint'
@@ -45,18 +46,19 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
-    components: {
-      beforeDashboard: ['@/components/BeforeDashboard'],
-    },
+    // commented out to prevent accidental seeding
+    // components: {
+    //   beforeDashboard: ['@/components/BeforeDashboard'],
+    // },
   },
   endpoints: [
     // The seed endpoint is used to populate the database with some example data
-    // You should delete this endpoint before deploying your site to production
-    {
-      handler,
-      method: 'get',
-      path: '/seed',
-    },
+    // commented out to prevent accidental seeding
+    // {
+    //   handler,
+    //   method: 'get',
+    //   path: '/seed',
+    // },
   ],
   collections: [Releases, Engineers, Users, Media, Artworks],
   globals: [LandingPage, Imprint, Privacy, Site],
