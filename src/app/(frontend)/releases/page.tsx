@@ -12,6 +12,7 @@ const getData = cache(async () => {
   return payload.find({
     collection: 'releases',
     sort: '-year',
+    limit: 999,
   })
 })
 
