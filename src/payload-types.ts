@@ -88,9 +88,12 @@ export interface Release {
   info?: {
     writtenBy?: (string | Engineer)[] | null;
     performedBy?: (string | Engineer)[] | null;
+    producedBy?: (string | Engineer)[] | null;
     recordedBy?: (string | Engineer)[] | null;
     mixedBy?: (string | Engineer)[] | null;
     masteredBy?: (string | Engineer)[] | null;
+    additionalRecordingsBy?: (string | Engineer)[] | null;
+    additionalMixingBy?: (string | Engineer)[] | null;
   };
   slug?: string | null;
   updatedAt: string;
@@ -269,9 +272,12 @@ export interface ReleasesSelect<T extends boolean = true> {
     | {
         writtenBy?: T;
         performedBy?: T;
+        producedBy?: T;
         recordedBy?: T;
         mixedBy?: T;
         masteredBy?: T;
+        additionalRecordingsBy?: T;
+        additionalMixingBy?: T;
       };
   slug?: T;
   updatedAt?: T;

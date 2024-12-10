@@ -17,9 +17,12 @@ const Release: React.FC<Props> = ({ release, className, ...props }) => {
     year,
     info?.writtenBy && 'Writing',
     info?.performedBy && 'Perfoming',
+    info?.producedBy && 'Producing',
     info?.recordedBy && 'Recording',
     info?.mixedBy && 'Mixing',
     info?.masteredBy && 'Mastering',
+    info?.additionalMixingBy && 'Additional Mixing',
+    info?.additionalRecordingsBy && 'Additional Recordings',
   ]
     .filter(Boolean)
     .join(', ')

@@ -78,6 +78,12 @@ export const Releases: CollectionConfig = {
           hasMany: true,
         },
         {
+          name: 'producedBy',
+          type: 'relationship',
+          relationTo: 'engineers',
+          hasMany: true,
+        },
+        {
           name: 'recordedBy',
           type: 'relationship',
           relationTo: 'engineers',
@@ -91,6 +97,18 @@ export const Releases: CollectionConfig = {
         },
         {
           name: 'masteredBy',
+          type: 'relationship',
+          relationTo: 'engineers',
+          hasMany: true,
+        },
+        {
+          name: 'additionalRecordingsBy',
+          type: 'relationship',
+          relationTo: 'engineers',
+          hasMany: true,
+        },
+        {
+          name: 'additionalMixingBy',
           type: 'relationship',
           relationTo: 'engineers',
           hasMany: true,
