@@ -1,0 +1,50 @@
+/* general max container width */
+@utility gutter {
+  @apply mx-auto max-w-[1616px];
+}
+
+@utility gutter-l-md {
+  /* @apply bg-red-50; */
+  @apply gutter;
+  @apply pl-3 md:pl-8 lg:pl-22 xl:pl-46;
+}
+@utility gutter-r-md {
+  /* @apply bg-red-50; */
+  @apply gutter;
+  @apply pr-3 md:pr-8 lg:pr-28 xl:pr-46;
+}
+
+@utility gutter-l-lg {
+  /* @apply bg-blue-50; */
+  @apply gutter;
+  @apply pl-2 md:pl-4 xl:pl-14;
+}
+@utility gutter-r-lg {
+  /* @apply bg-blue-50; */
+  @apply gutter;
+  @apply pr-2 md:pr-4 xl:pr-14;
+}
+
+@utility gutter-l-xl {
+  /* @apply bg-green-50; */
+  @apply gutter;
+  @apply pl-2 md:pl-4;
+}
+@utility gutter-r-xl {
+  /* @apply bg-green-50; */
+  @apply gutter;
+  @apply pr-2 md:pr-4;
+}
+
+@utility gutter-md {
+  @apply gutter-l-md;
+  @apply gutter-r-md;
+}
+@utility gutter-lg {
+  @apply gutter-l-lg;
+  @apply gutter-r-lg;
+}
+@utility gutter-xl {
+  @apply gutter-l-xl;
+  @apply gutter-r-xl;
+}

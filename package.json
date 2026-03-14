@@ -1,16 +1,8 @@
 {
-  "name": "butterama",
-  "version": "1.0.0",
-  "description": "A blank template to get started with Payload 3.0",
-  "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev:unocss": "unocss --out-file \"src/app/(frontend)/uno.css\" \"./src/**/*.tsx\" --watch",
-    "dev:next": "cross-env NODE_OPTIONS=--no-deprecation next dev",
-    "dev": "run-p dev:unocss dev:next",
-    "build:unocss": "unocss --out-file \"src/app/(frontend)/uno.css\" \"./src/**/*.tsx\"",
-    "build:next": "cross-env NODE_OPTIONS=--no-deprecation next build",
-    "build": "pnpm generate:types && pnpm build:unocss && pnpm build:next",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
@@ -19,30 +11,31 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "^3.4.0",
-    "@payloadcms/email-nodemailer": "^3.4.0",
-    "@payloadcms/next": "^3.4.0",
-    "@payloadcms/plugin-seo": "^3.4.0",
-    "@payloadcms/richtext-lexical": "^3.4.0",
-    "@payloadcms/storage-s3": "^3.4.0",
-    "@payloadcms/ui": "^3.4.0",
+    "@payloadcms/db-mongodb": "^3.79.0",
+    "@payloadcms/email-nodemailer": "^3.79.0",
+    "@payloadcms/next": "^3.79.0",
+    "@payloadcms/plugin-seo": "^3.79.0",
+    "@payloadcms/richtext-lexical": "^3.79.0",
+    "@payloadcms/storage-s3": "^3.79.0",
+    "@payloadcms/ui": "^3.79.0",
+    "@tailwindcss/postcss": "^4.2.1",
     "clsx": "^2.1.1",
     "cross-env": "^7.0.3",
-    "framer-motion": "^11.11.9",
-    "framer-motion-ticker": "^1.0.19",
-    "graphql": "^16.8.1",
-    "next": "^15.0.4",
+    "next": "16.2.0-canary.98",
     "nodemailer": "^6.9.15",
     "nodemailer-zeptomail-transport": "^1.0.13",
-    "payload": "^3.4.0",
+    "payload": "^3.79.0",
+    "postcss": "^8.5.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sharp": "0.32.6",
     "slugify": "^1.6.6",
-    "tailwind-merge": "^2.5.4"
+    "tailwind-merge": "^2.5.4",
+    "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
     "@iconify-json/teenyicons": "^1.2.1",
+    "@tailwindcss/typography": "^0.5.19",
     "@types/node": "^20.14.9",
     "@types/nodemailer": "^6.4.16",
     "@types/react": "^19.0.1",
@@ -53,11 +46,10 @@
     "glob": "^11.0.0",
     "npm-run-all": "^4.1.5",
     "tsx": "^4.19.1",
-    "typescript": "5.5.4",
-    "unocss": "^0.63.4"
+    "typescript": "5.5.4"
   },
   "engines": {
-    "node": "^18.20.2 || >=20.9.0"
+    "node": ">22"
   },
-  "packageManager": "pnpm@8.15.7+sha512.c85cd21b6da10332156b1ca2aa79c0a61ee7ad2eb0453b88ab299289e9e8ca93e6091232b25c07cbf61f6df77128d9c849e5c9ac6e44854dbd211c49f3a67adc"
+  "packageManager": "pnpm@10.32.1+sha512.a706938f0e89ac1456b6563eab4edf1d1faf3368d1191fc5c59790e96dc918e4456ab2e67d613de1043d2e8c81f87303e6b40d4ffeca9df15ef1ad567348f2be"
 }

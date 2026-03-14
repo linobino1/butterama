@@ -1,27 +1,14 @@
-import { cn } from '@/util/cn'
 import * as React from 'react'
 
 type Props = React.SVGProps<SVGSVGElement> & {
   backgroundColor?: string
 }
 
-export const YoutubeSVG: React.FC<Props> = ({ backgroundColor, className, ...props }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    display="block"
-    pointerEvents="none"
-    viewBox="0 0 28.57 20"
-    width={28.57}
-    height={20}
-    {...props}
-    className={cn('w-1em h-auto', className)}
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28.57 20">
-      <path
-        fill="currentColor"
-        d="M27.973 3.123A3.58 3.58 0 0 0 25.447.597C23.22 0 14.285 0 14.285 0S5.35 0 3.123.597A3.58 3.58 0 0 0 .597 3.123C0 5.35 0 10 0 10s0 4.65.597 6.877a3.58 3.58 0 0 0 2.526 2.526C5.35 20 14.285 20 14.285 20s8.935 0 11.162-.597a3.58 3.58 0 0 0 2.526-2.526C28.57 14.65 28.57 10 28.57 10s-.002-4.65-.597-6.877"
-      ></path>
-      <path fill={backgroundColor} d="M11.425 14.285 18.848 10l-7.423-4.285z"></path>
-    </svg>
+export const YoutubeSVG: React.FC<Props> = ({ backgroundColor, ...props }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" {...props}>
+    <path
+      fill="currentColor"
+      d="m10 15l5.19-3L10 9zm11.56-7.83c.13.47.22 1.1.28 1.9c.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83c-.25.9-.83 1.48-1.73 1.73c-.47.13-1.33.22-2.65.28c-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44c-.9-.25-1.48-.83-1.73-1.73c-.13-.47-.22-1.1-.28-1.9c-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83c.25-.9.83-1.48 1.73-1.73c.47-.13 1.33-.22 2.65-.28c1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44c.9.25 1.48.83 1.73 1.73"
+    />
   </svg>
 )

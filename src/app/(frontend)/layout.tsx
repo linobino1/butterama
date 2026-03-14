@@ -1,17 +1,22 @@
-import '@unocss/reset/tailwind-compat.css'
-import './uno.css'
-import Heading from '@/components/Heading'
 import { siteTitle } from '@/util/config'
 import Link from 'next/link'
 import { Metadata } from 'next'
 import { Media } from '@/payload-types'
-import Gutter from '@/components/Gutter'
 import { serverUrl } from '@/util/serverUrl'
 import { Social } from '@/components/Social'
-import { getData } from '@/util/getData'
+import { getSite } from '@/util/getData'
+import { Manrope } from 'next/font/google'
+
+import './frontend.css'
+import { cn } from '@/util/cn'
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+})
 
 export async function generateMetadata({}): Promise<Metadata> {
-  const { site } = await getData()
+  const site = await getSite()
   if (!site.meta) return {}
   return {
     metadataBase: new URL(serverUrl),
@@ -34,76 +39,55 @@ export async function generateMetadata({}): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const {
-    site: { links },
-  } = await getData()
+  const { links } = await getSite()
   return (
-    <html lang="en" className="bg-black text-yellow-500 text-base font-sans">
+    <html lang="en" className={cn('', manrope.variable)}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body>
-        <Social className="text-yellow-500 absolute left-0 w-screen top-0 justify-center" />
-        <Gutter>
-          <Link href="/">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/img/logo.png"
-              alt="logo"
-              width={584}
-              height={145}
-              className="w-72 mx-auto mt-24 mb-16 opacity-90"
-            />
-          </Link>
-          <h1 className="sr-only">{siteTitle}</h1>
-          {children}
-        </Gutter>
+      <body className="prose max-w-none">
+        <Link href="/">
+          <h1 className="gutter-xl">{siteTitle}</h1>
+        </Link>
 
-        <footer className="mt-6 rounded-lg mx-1 mb-1 bg-red-500 text-black text-center pt-12 leading-relaxed pb-12 font-medium">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/logo.png" alt="logo" width={278} height={82} className="mx-auto w-72" />
-          <Heading level={2} size="xl" className="text-yellow-500 mb-4 mt-12">
-            Email
-          </Heading>
-          <a href={`mailto:${links?.email}`} target="_blank" className="italic">
-            <div className="inline-flex mx-auto items-center">
-              {links?.email} <div className="i-teenyicons:arrow-right-small-solid" />
-            </div>
-          </a>
+        {children}
 
-          <Heading level={2} size="xl" className="text-yellow-500 mt-12 mb-4">
-            Newsletter
-          </Heading>
-          <a href={links?.mailchimp ?? ''} target="_blank" className="italic">
-            <div className="inline-flex mx-auto items-center">
-              subscribe here <div className="i-teenyicons:arrow-right-small-solid" />
-            </div>
-          </a>
-
-          <Heading level={2} size="xl" className="text-yellow-500 mt-12 mb-4">
-            Address
-          </Heading>
+        <footer className="gutter-xl space-y-4 border-t-1 border-gray-300 pt-8 mt-8">
           <address className="not-italic">
-            {siteTitle}
+            <span className="font-bold">{siteTitle}</span>
             <br />
-            <a href={links?.googleMaps ?? ''} target="_blank" className="">
+            <a href={links?.googleMaps ?? ''} target="_blank">
               Ziegrastraße 11-13
               <br />
               12057 Berlin
             </a>
           </address>
 
-          <Heading level={2} size="xl" className="text-yellow-500 mt-12 mb-4">
-            Social Media
-          </Heading>
+          <div>
+            Email:{' '}
+            <a href={`mailto:${links?.email}`} target="_blank">
+              {links?.email}
+            </a>
+          </div>
 
-          <Social backgroundColor="#AC0D1C" />
+          <div>
+            Newsletter:{' '}
+            <a href={links?.mailchimp ?? ''} target="_blank">
+              subscribe here
+            </a>
+          </div>
 
-          <nav className="flex flex-col gap-1 mt-12">
+          <div>Social Media</div>
+
+          <Social />
+
+          <div>
             <Link href="/imprint">imprint</Link>
+          </div>
+          <div>
             <Link href="/privacy">privacy policy</Link>
-          </nav>
+          </div>
         </footer>
       </body>
     </html>

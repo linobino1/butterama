@@ -7,15 +7,14 @@ type Props = Omit<ImageProps, 'src'> & {
   image: Artwork | Media
 }
 
-const Image: React.FC<Props> = ({ image, className, ...props }) => {
+export const CmsImage: React.FC<Props> = ({ image, className, ...props }) => {
   return (
     <NextImage
       {...props}
       src={image.url as string}
       width={image.width ?? 0}
       height={image.height ?? 0}
-      className={cn('bg-yellow-500', className)}
+      className={cn('bg-neutral-50', className)}
     />
   )
 }
-export default Image
