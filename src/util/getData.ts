@@ -2,26 +2,6 @@ import { cache } from 'react'
 import { getPayload } from './getPayload'
 import { notFound } from 'next/navigation'
 
-export const getData = cache(async () => {
-  const payload = await getPayload()
-
-  const [page, site] = await Promise.all([
-    payload.findGlobal({
-      slug: 'landingPage',
-      depth: 3,
-    }),
-    payload.findGlobal({
-      slug: 'site',
-      depth: 3,
-    }),
-  ])
-
-  return {
-    page,
-    site,
-  }
-})
-
 export const getSite = cache(async () => {
   const payload = await getPayload()
 
@@ -33,27 +13,27 @@ export const getSite = cache(async () => {
   return site
 })
 
-export const getLandingPage = cache(async () => {
+export const getPage = cache(async (slug: string) => {
   const payload = await getPayload()
 
-  const page = await payload.findGlobal({
-    slug: 'landingPage',
-    depth: 3,
-  })
+  const page = (
+    await payload.find({
+      collection: 'pages',
+      pagination: false,
+      depth: 3,
+      where: {
+        slug: {
+          equals: slug,
+        },
+      },
+    })
+  ).docs[0]
 
-  return page
-})
-
-export const getPage = cache(async (slug: string) => {
-  if (!['imprint', 'privacy'].includes(slug)) {
-    return notFound()
+  if (!page) {
+    notFound()
   }
 
-  const payload = await getPayload()
-
-  return payload.findGlobal({
-    slug: slug as 'imprint' | 'privacy',
-  })
+  return page
 })
 
 export const getReleases = cache(async () => {

@@ -9,7 +9,7 @@ type Props = React.HtmlHTMLAttributes<HTMLDivElement> & {
 
 export const Releases: React.FC<Props> = ({ releases, className, ...props }) => {
   return (
-    <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-y-6 gap-x-4">
+    <div className="grid w-full grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-y-6 gap-x-4">
       {releases.map(({ artist, title, format, year, artwork, info }, index) => {
         const fullTitle = `${artist} - ${title}`
 

@@ -1,7 +1,4 @@
-import {
-  DefaultNodeTypes,
-  type DefaultTypedEditorState,
-} from '@payloadcms/richtext-lexical'
+import { DefaultNodeTypes, type DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 import {
   RichText as ConvertRichText,
   JSXConvertersFunction,

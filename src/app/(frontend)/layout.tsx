@@ -9,6 +9,7 @@ import { Manrope } from 'next/font/google'
 
 import './frontend.css'
 import { cn } from '@/util/cn'
+import { Wave } from '@/components/Wave'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -47,13 +48,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body className="prose max-w-none">
-        <Link href="/">
-          <h1 className="gutter-xl">{siteTitle}</h1>
+        <Link href="/" className="contents">
+          <h1 className="gutter-xl decoration-wavy underline-offset-4 decoration-2 underline">
+            {siteTitle}
+          </h1>
         </Link>
 
         {children}
 
-        <footer className="gutter-xl space-y-4 border-t-1 border-gray-300 pt-8 mt-8">
+        <Wave className="my-8" />
+        <footer className="gutter-xl space-y-4">
           <address className="not-italic">
             <span className="font-bold">{siteTitle}</span>
             <br />

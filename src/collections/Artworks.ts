@@ -6,4 +6,7 @@ export const Artworks: CollectionConfig = {
   access: defaultCollectionAccess,
   upload: true,
   fields: [],
+  admin: {
+    group: 'Uploads',
+  },
 }
