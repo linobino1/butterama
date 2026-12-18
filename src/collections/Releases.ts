@@ -1,11 +1,11 @@
 import { defaultCollectionAccess } from '@/access/defaultCollectionAccess'
 import { slugField } from '@/fields/slug'
-import { revalidateSite } from '@/util/revalidateSite'
 import type { CollectionConfig } from 'payload'
 
 export const Releases: CollectionConfig = {
   slug: 'releases',
   admin: {
+    group: 'Works',
     useAsTitle: 'title',
     defaultColumns: ['title', 'artist', 'year'],
   },
@@ -13,7 +13,7 @@ export const Releases: CollectionConfig = {
   // defaultSort Jahr, Title
   access: defaultCollectionAccess,
   hooks: {
-    afterChange: [revalidateSite],
+    // afterChange: [revalidateSite],
   },
   fields: [
     {

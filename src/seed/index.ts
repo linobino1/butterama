@@ -4,7 +4,6 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { Artwork, Media } from '@/payload-types'
-import { landingPage } from './landingPage'
 import { engineers } from './engineers'
 import { releases } from './releases'
 import { globSync } from 'glob'
@@ -97,17 +96,6 @@ export const seed = async ({
   )
 
   payload.logger.info(`— Seeding landing page...`)
-
-  await payload.updateGlobal({
-    slug: 'landingPage',
-    // @ts-ignore - not sure why this is throwing an error
-    data: landingPage({
-      media,
-      featuredReleases,
-      engineers: [daniel, laszlo, freddy],
-    }),
-    req,
-  })
 
   payload.logger.info(`— Seeding site global...`)
 

@@ -12,16 +12,13 @@ import { createTransport } from 'nodemailer'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Releases } from './collections/Releases'
-import { Engineers } from './collections/Engineers'
-import { LandingPage } from './globals/LandingPage'
 import { Artworks } from './collections/Artworks'
-// commented out to prevent accidental seeding
-// import { handler } from './seed/handler'
 import { LinkFeature } from './lexical/LinkFeature'
 import { Site } from './globals/Site'
-import { Imprint } from './globals/Imprint'
-import { Privacy } from './globals/Privacy'
 import { siteTitle } from './util/config'
+import { Pages } from './collections/Pages'
+import { Revalidations } from './collections/Revalidations'
+import { Engineers } from './collections/Engineers'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,7 +33,7 @@ export default buildConfig({
               apiKey: process.env.ZEPTOMAIL_API_KEY!,
             }),
           ),
-          defaultFromAddress: 'no-reply@itocean.io',
+          defaultFromAddress: 'no-reply@butterama.com',
           defaultFromName: siteTitle,
         }),
       }
@@ -46,22 +43,9 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
-    // commented out to prevent accidental seeding
-    // components: {
-    //   beforeDashboard: ['@/components/BeforeDashboard'],
-    // },
   },
-  endpoints: [
-    // The seed endpoint is used to populate the database with some example data
-    // commented out to prevent accidental seeding
-    // {
-    //   handler,
-    //   method: 'get',
-    //   path: '/seed',
-    // },
-  ],
-  collections: [Releases, Engineers, Users, Media, Artworks],
-  globals: [LandingPage, Imprint, Privacy, Site],
+  collections: [Pages, Releases, Engineers, Artworks, Media, Users, Revalidations],
+  globals: [Site],
   editor: lexicalEditor({
     features({ defaultFeatures }) {
       return [...defaultFeatures, LinkFeature]

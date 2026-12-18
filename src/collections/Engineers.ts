@@ -1,16 +1,16 @@
 import { defaultCollectionAccess } from '@/access/defaultCollectionAccess'
 import { slugField } from '@/fields/slug'
-import { revalidateSite } from '@/util/revalidateSite'
 import type { CollectionConfig } from 'payload'
 
 export const Engineers: CollectionConfig = {
   slug: 'engineers',
   admin: {
+    group: 'Works',
     useAsTitle: 'name',
   },
   access: defaultCollectionAccess,
   hooks: {
-    afterChange: [revalidateSite],
+    // afterChange: [revalidateSite],
   },
   fields: [
     {
